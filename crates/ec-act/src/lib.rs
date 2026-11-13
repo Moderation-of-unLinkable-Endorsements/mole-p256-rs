@@ -33,6 +33,7 @@ compile_error!("enable at least one backend feature: `rustcrypto` or `boringssl`
 mod encoding;
 mod hash;
 mod protocol;
+mod shake128;
 mod sigma;
 mod statements;
 mod storage;
