@@ -89,7 +89,7 @@ cargo install bindgen-cli          # plus git, cmake, ninja, and clang
 scripts/build-boringssl.sh         # clones and builds into ./boringssl
 
 export BORINGSSL_BUILD_DIR=$PWD/boringssl/build
-cargo test --features boringssl --config boringssl/cargo-config.toml
+cargo test --no-default-features --features boringssl --config boringssl/cargo-config.toml
 ```
 
 ### Chromium
@@ -220,10 +220,10 @@ export one.
 ## Testing
 
 ```sh
-cargo test                                   # RustCrypto
-cargo test --features boringssl ...          # BoringSSL, see above
-cargo test --features rustcrypto,boringssl   # both, plus interoperability
-cargo bench                                  # criterion, per backend and L
+cargo test                                                # RustCrypto
+cargo test --no-default-features --features boringssl ... # BoringSSL, see above
+cargo test --features rustcrypto,boringssl ...            # both, plus interoperability
+cargo bench                                               # criterion, per backend and L
 ```
 
 `tests/vectors/draft-schlesinger-mole-ec-act-00.txt` is the test-vector
